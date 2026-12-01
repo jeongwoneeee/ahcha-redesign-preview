@@ -2,3 +2,8 @@ streamlit==1.67.0
 openpyxl
 google-genai==3.2.0
 python-dotenv==1.2.4
+# 코드가 직접 쓰는데 빠져 있던 것 (키트 02 문서 10절 20번)
+pandas
+Pillow
+# QR 만들기 (TBM 참석 확인, 근로자 제보 포스터)
+qrcode

@@ -13,10 +13,8 @@ from ai import tasks as TK
 from ai.checklist import list_industries
 from ai.common import logger
 
-st.set_page_config(page_title="1단계 사업장 정보", layout="centered")
-st.title("1 / 6 · 사업장 정보")
-st.progress(1 / 6)
-st.write("사업장에 대해 알려 주세요. 이 정보로 관련 법령과 체크리스트를 찾아요.")
+from ui.components import step_header, bottom_button, note  # 새 디자인 (docs/redesign)
+step_header(1, "사업장에 대해 알려 주세요", "이 정보로 관련 법령과 체크리스트를 찾아요.")
 
 # 이미 입력한 적이 있으면 그 값을 다시 보여준다 (다른 단계에 갔다 와도 지워지지 않게)
 saved = st.session_state.get("사업장", {})
@@ -51,7 +49,7 @@ workers = st.number_input(
 )
 
 # ---------------- 주요 작업: 고르기 + 자세히 적기 (12/1 결정, ② AI·배포) ----------------
-st.markdown("**어떤 작업을 평가할까요?**")
+st.html("<h2>어떤 작업을 평가할까요?</h2>")
 options = TK.load_options()  # 설정/업종별작업.json (업종별 자주 하는 작업)
 preset = TK.option_names(options, industry)
 
@@ -111,18 +109,17 @@ if rows:
             )
     empty = TK.missing_detail(rows)
     if empty:
-        st.warning(f"'{', '.join(empty)}'의 할 일이 비어 있어요. 자세히 적을수록 AI가 위험을 더 정확히 찾아요.", icon="💡")
+        st.warning(f"'{', '.join(empty)}'의 할 일이 비어 있어요. 자세히 적을수록 AI가 위험을 더 정확히 찾아요.", icon=":material/lightbulb:")
 st.session_state["작업_입력"] = rows
 st.caption("하나 이상 골라야 다음으로 넘어갈 수 있어요.")
 
 # ---------------- 근로자 청취 (선택, #53 / ② AI·배포가 11/29에 넣음) ----------------
-st.divider()
-st.markdown("**근로자 청취 (선택)**")
+st.html("<div class='ra-band'></div><h2>근로자 청취 <span style='font-size:13px;color:#6B7684;font-weight:400'>선택</span></h2>")
 st.caption(
     "근로자와 면담한 내용을 적어 주세요. 다칠 뻔한 일(아차사고)은 5단계 위험성평가에 꼭 들어가요. "
     "서명은 종이 면담 기록지에만 받아요."
 )
-st.warning("이름·병명·치료 내용은 입력하지 마세요.", icon="⚠️")
+st.warning("이름·병명·치료 내용은 입력하지 마세요.", icon=":material/warning:")
 records = st.session_state.setdefault("청취", [])
 
 # 하나씩 적고 "청취 추가"를 누르면 아래 목록에 쌓인다 (표 칸 편집은 휴대폰·처음 쓰는 사람에게 어려워서 입력 칸으로)
@@ -147,7 +144,7 @@ if added:
 for i, r in enumerate(records):
     with st.container(border=True):
         text_col, button_col = st.columns([5, 1])
-        mark = " · ⚠️ 아차사고" if r["아차사고"] == IV.YES else ""
+        mark = " · **아차사고**" if r["아차사고"] == IV.YES else ""
         text_col.markdown(f"**{r['기록번호']}** · {r['직군'] or '직군 없음'} · {r['면담일'] or '면담일 없음'}{mark}")
         details = [f"경험담: {r['경험담']}" if r["경험담"] else "",
                    f"근로자 의견: {r['근로자 의견']}" if r["근로자 의견"] else "",
@@ -163,8 +160,7 @@ else:
     st.caption("면담 기록이 없으면 비워 두고 넘어가도 돼요.")
 
 # ---------------- 저장하고 다음으로 ----------------
-st.divider()
-if st.button("다음: 관련 법령 보기", type="primary", width="stretch"):
+if bottom_button("다음: 관련 법령 보기"):
     detail_rows = TK.clean_rows(st.session_state["작업_입력"])
     if not detail_rows:
         st.warning("작업을 하나 이상 골라 주세요.")
@@ -181,4 +177,4 @@ if st.button("다음: 관련 법령 보기", type="primary", width="stretch"):
         # 저장하면 바로 2단계 법령 화면으로 넘어간다 (② AI)
         st.switch_page("pages/2_관련법령.py")
 
-st.caption("AI 결과는 참고용 초안입니다. 최종 판단은 사업주와 안전 전문가가 확인해 주세요.")
+note("AI 결과는 참고용 초안입니다. 최종 판단은 사업주와 안전 전문가가 확인해 주세요.")

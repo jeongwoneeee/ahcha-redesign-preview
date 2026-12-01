@@ -48,16 +48,13 @@ h1, h2, h3, .risk-table { word-break: keep-all; overflow-wrap: anywhere; }
     text-align: left;
     vertical-align: top;
 }
-.risk-table th { background: rgba(128, 128, 128, 0.12); font-weight: 600; }
+.risk-table th { background: #F2F4F6; font-weight: 600; }
 .risk-table .nowrap { white-space: nowrap; }
 .risk-table .center { text-align: center; }
 .risk-table .sub { font-size: 0.8rem; opacity: 0.7; margin-top: 0.2rem; white-space: normal; }
-.risk-table .sub.warn { color: #f59e0b; opacity: 1; }
+.risk-table .sub.warn { color: #7A3E00; background: #FFF6E5; padding: 2px 6px; border-radius: 6px; opacity: 1; }
 .judgment-badge {
     display: inline-block;
-    padding: 0.1rem 0.6rem;
-    border-radius: 999px;
-    color: #ffffff;
     font-weight: 700;
     white-space: nowrap;
 }
@@ -96,8 +93,8 @@ def render_result_table(rows: list[dict]) -> str:
             label = html.escape(label_text)
             if field == "판정":
                 level = row["판정"]
-                color = J.COLORS.get(level, "#555555")
-                value = f"<span class='judgment-badge' style='background:{color}'>{html.escape(J.display_name(level))}</span>"
+                color = RISK_TEXT_COLOR.get(level, "#4E5968")  # 새 디자인: 알약 대신 글자색 (키트 04 문서 5절)
+                value = f"<span class='judgment-badge' style='color:{color}'>{html.escape(J.display_name(level))}</span>"
                 value += f"<div class='sub'>{html.escape(row['허용 여부'])}</div>"
                 if level != row.get("AI 원안 위험성"):
                     value += f"<div class='sub'>수정함 (AI: {html.escape(J.display_name(row['AI 원안 위험성']))})</div>"
@@ -130,10 +127,11 @@ def render_result_table(rows: list[dict]) -> str:
 # ---------------- 화면 ----------------
 
 st.html(PAGE_STYLE)
-st.title("5 / 6 · 현장 위험 평가")
-st.progress(5 / 6)
 # 이 단계에서 하는 일 (모든 단계 같은 자리: 제목·진행 막대 바로 아래 한 줄, 11/22 결정)
-st.write("사진이나 글로 현장의 위험을 찾아 높음(상)·중간(중)·낮음(하)으로 판정하고 대책을 정해요. 판정이 현장과 다르면 직접 고칠 수 있어요.")
+from ui.components import step_header, bottom_button, note, risk_bar  # 새 디자인 (docs/redesign)
+
+RISK_TEXT_COLOR = {"상": "#D92D20", "중": "#B54708", "하": "#4E5968"}
+step_header(5, "현장의 위험을 판정해요", "사진이나 글로 현장의 위험을 찾아 높음(상)·중간(중)·낮음(하)으로 판정하고 대책을 정해요. 판정이 현장과 다르면 직접 고칠 수 있어요.")
 
 # (필수) 작업 상황 입력칸
 work_description = st.text_area(
@@ -146,14 +144,14 @@ work_description = st.text_area(
     "확인할 수 없는 안전조치는 '없음'으로 보고 판정해서, 적지 않으면 위험성이 높게 나와요.",
 )
 
-st.caption("💡 지금 하고 있는 안전조치도 같이 적어 주세요. 확인되지 않는 안전조치는 '없음'으로 보고 판정해요.")
+st.caption("지금 하고 있는 안전조치도 같이 적어 주세요. 확인되지 않는 안전조치는 '없음'으로 보고 판정해요.")
 
 # (선택) 사진 올리기 + 안내 문구
 st.warning("얼굴이 나오거나 회사 내부 정보가 담긴 사진은 올리지 마세요.")
-# 올리기 칸의 글자(Drag and drop, Browse files, 200MB)는 Streamlit이 영어로만 보여줘서 한국어로 먼저 알려 준다 (#23)
+# 올리기 칸의 글자(Upload, 20MB per file — .streamlit/config.toml maxUploadSize)는 Streamlit이 영어로만 보여줘서 한국어로 먼저 알려 준다 (#23)
 st.caption(
-    "📷 아래 칸의 **Browse files**(파일 고르기)를 누르거나 사진을 끌어다 놓으세요. "
-    f"jpg·png 사진 최대 {MAX_PHOTOS}장, 한 장에 200MB까지예요. 휴대폰은 누르면 바로 찍을 수 있어요."
+    "아래 칸의 **Upload**(파일 고르기)를 누르거나 사진을 끌어다 놓으세요. "
+    f"jpg·png 사진 최대 {MAX_PHOTOS}장, 한 장에 20MB까지예요. 휴대폰은 누르면 바로 찍을 수 있어요."
 )
 uploaded = st.file_uploader(
     f"작업장 사진 (선택, 최대 {MAX_PHOTOS}장)",
@@ -278,7 +276,7 @@ count_area.caption(
 
 original = st.session_state.get("위험평가_원본")
 if original:
-    st.subheader("위험성평가 결과")
+    st.html("<div class='ra-band'></div><h2>위험성평가 결과</h2>")
     if st.session_state.get("위험평가_예시"):
         st.info(
             "예시 결과예요. AI를 쓰지 않고 미리 만든 가상의 제조업 사업장 결과를 보여줘요. "
@@ -303,11 +301,13 @@ if original:
     if not rows:
         st.info("AI가 뚜렷한 위험요인을 찾지 못했어요. 작업 내용을 조금 더 자세히 적어 주세요.")
     else:
+        levels = [r["판정"] for r in rows]
+        risk_bar(levels.count("상"), levels.count("중"), levels.count("하"))
         to_check = [r for r in rows if r.get("현장 확인 대상")]
         if to_check:
             # 맨 위 "현장에서 확인해 주세요" 목록 (#58 B안)
             with st.container(border=True):
-                st.markdown(f"**📋 현장에서 확인해 주세요 ({len(to_check)}건)**")
+                st.markdown(f"**현장에서 한 번 더 봐 주세요 ({len(to_check)}건)**")
                 st.caption(
                     "사진이나 글로는 안전조치가 있는지 알 수 없었던 큰 위험이에요. 현장에서 보고 답하면 판정이 바로 바뀌어요. "
                     "답하지 않으면 높음(상)과 '확인 필요'로 남아요."
@@ -324,11 +324,12 @@ if original:
                     else:
                         st.caption(f"위험요인: {r['내용']}")
                     saved = field_answers().get(r["번호"])
-                    st.radio(
+                    st.segmented_control(  # 화면 글자만 바꾸고 저장 값은 있음/없음/모름 그대로 (키트 03 문서 A절 ②)
                         f"{r['번호']}번 현장 확인 답",
                         FC.ANSWERS,
-                        index=FC.ANSWERS.index(saved) if saved in FC.ANSWERS else None,
-                        horizontal=True,
+                        default=saved if saved in FC.ANSWERS else None,
+                        format_func=lambda v: {"있음": "있어요", "없음": "없어요", "모름": "모르겠어요"}[v],
+                        width="stretch",
                         key=key,
                         label_visibility="collapsed",
                         on_change=save_answer,
@@ -414,8 +415,7 @@ if original:
                     detail[col] = detail[col].map(J.display_name)
                 st.dataframe(detail, hide_index=True, width="stretch")
 
-        st.divider()
-        if st.button("다음: 보고서 다운로드", type="primary", width="stretch"):
+        if bottom_button("다음: 보고서 다운로드"):
             st.switch_page("pages/6_보고서다운로드.py")
 
 # 맨 아래 안내 문구

@@ -47,18 +47,16 @@ def use_example() -> None:
     st.session_state["체크리스트_예시"] = True
     reset_editor_state()
 
-st.set_page_config(page_title="3단계 체크리스트 만들기", layout="centered")
-st.title("3 / 6 · 체크리스트 만들기")
-st.progress(3 / 6)
 # 이 단계에서 하는 일 (모든 단계 같은 자리: 제목·진행 막대 바로 아래 한 줄, 11/22 결정)
-st.write("AI가 우리 작업에 맞는 안전 체크리스트를 만들어요. 항목은 고치거나 더할 수 있고, 4단계에서 현장을 돌며 하나씩 확인해요.")
+from ui.components import step_header, bottom_button, note  # 새 디자인 (docs/redesign)
+step_header(3, "우리 작업에 맞는 체크리스트를 만들어요", "AI가 점검 항목을 만들고, 항목은 고치거나 더할 수 있어요. 4단계에서 현장을 돌며 하나씩 확인해요.")
 
 site = st.session_state.get("사업장")
 
 # 1단계를 아직 안 했으면 먼저 하게 안내한다
 if not site:
     st.info("먼저 1단계에서 사업장 정보를 입력해 주세요.")
-    st.page_link("pages/1_사업장정보.py", label="1단계 사업장 정보로 가기", icon="➡️")
+    st.page_link("pages/1_사업장정보.py", label="1단계 사업장 정보로 가기", icon=":material/arrow_forward:")
     if st.button("예시로 체험하기", help="가상의 제조업 사업장으로 미리 만든 체크리스트를 보여줘요."):
         use_example()
         st.rerun()
@@ -70,7 +68,7 @@ st.markdown(
     f"- **근로자 수**: {site['근로자수']}명\n"
     f"- **주요 작업**: {', '.join(site['주요작업'])}"
 )
-st.page_link("pages/1_사업장정보.py", label="사업장 정보 고치기", icon="✏️")
+st.page_link("pages/1_사업장정보.py", label="사업장 정보 고치기", icon=":material/edit:")
 
 # 사업장 정보가 바뀌면 예전 체크리스트는 맞지 않으므로 지운다
 if st.session_state.get("체크리스트_사업장") != site:
@@ -145,7 +143,7 @@ if checklist is not None:  # 빈 목록([])은 편집에서 항목을 다 지운
             st.info("항목이 없어요. \"항목 편집하기\"를 켜고 항목을 넣어 주세요.")
     st.success("체크리스트를 저장했어요! 이제 현장을 돌며 하나씩 확인해 볼까요?")
     # 다른 단계와 같은 파란 "다음" 버튼 (작은 링크는 잘 안 보여서 바꿈)
-    if st.button("다음: 체크리스트 점검", type="primary", width="stretch"):
+    if bottom_button("다음: 체크리스트 점검"):
         st.switch_page("pages/4_체크리스트점검.py")
 
-st.caption("AI 결과는 참고용 초안입니다. 최종 판단은 사업주와 안전 전문가가 확인해 주세요.")
+note("AI 결과는 참고용 초안입니다. 최종 판단은 사업주와 안전 전문가가 확인해 주세요.")

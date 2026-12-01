@@ -33,7 +33,7 @@ def confirm_rerun(step: str, has_changes: bool, run_ai: bool, run_example: bool,
 
     area = st.empty()
     with area.container(border=True):
-        st.warning(message, icon="⚠️")
+        st.warning(message, icon=":material/warning:")
         st.caption("지금 결과를 남기고 싶으면 '취소'를 누르세요.")
         yes, no = st.columns(2)
         go = yes.button("다시 만들기", type="primary", width="stretch", key=f"{step}_다시만들기_예")
