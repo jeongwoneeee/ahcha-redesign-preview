@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>TBM 일지</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=air,content_cut,destruction,electric_bolt,falling,local_fire_department,package_2,precision_manufacturing,science,warning,water_drop&amp;display=block" rel="stylesheet">
+<style>
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+a{color:#191F28}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 1060px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #191F28; letter-spacing: -0.01em">
+
+  <header style="display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; padding: 4px">
+    <a href="V2Home.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #191F28">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <div style="text-align: center; font-size: 16px; font-weight: 700">TBM 일지</div>
+    <div></div>
+  </header>
+
+  <main style="flex: 1; display: flex; flex-direction: column">
+    <section style="padding: 16px 20px 8px">
+      <h1 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 700; letter-spacing: -0.02em">오늘 작업 전 회의</h1>
+      <div style="font-size: 15px; color: #6B7684; margin-top: 4px">12월 1일 화요일 아침</div>
+    </section>
+
+    <section aria-label="오늘 하는 작업" style="padding: 12px 0 12px">
+      <h2 style="margin: 0; padding: 0 20px 4px; font-size: 14px; font-weight: 500; color: #6B7684">오늘 하는 작업</h2>
+      <ul style="list-style: none; margin: 0; padding: 0">
+        <sc-for list="{{tasks}}" as="t" hint-placeholder-count="3">
+          <li>
+            <button type="button" role="checkbox" aria-checked="{{t.checked}}" onClick="{{t.toggle}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 20px; border: 0; background: transparent; font: inherit; font-size: 16px; color: #191F28; text-align: left; cursor: pointer">
+              <span style="flex: 1">{{t.label}}</span>
+              <span style="{{t.box}}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              </span>
+            </button>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+
+    <div aria-hidden="true" style="height: 10px; background: #F2F4F6"></div>
+
+    <section aria-label="이야기할 위험" style="padding: 20px 20px 12px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 700">이야기할 위험 {{count}}가지</h2>
+        <button type="button" style="min-height: 36px; padding: 0; border: 0; background: transparent; font: inherit; font-size: 14px; color: #2B63D9; cursor: pointer">고치기</button>
+      </div>
+      <ol style="list-style: none; margin: 8px 0 0; padding: 0">
+        <sc-for list="{{risks}}" as="r" hint-placeholder-count="3">
+          <li style="display: flex; gap: 14px; padding: 12px 0">
+            <span style="flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size: 22px; color: #4E5968">{{r.d}}</span><span style="font-size: 11px; color: #6B7684; white-space: nowrap">{{r.short}}</span></span>
+            <span style="flex: 1; min-width: 0">
+              <span style="display: block; font-size: 16px; font-weight: 500; line-height: 1.45">{{r.risk}}</span>
+              <span style="display: block; font-size: 14px; line-height: 1.5; color: #4E5968; margin-top: 3px">{{r.fix}}</span>
+            </span>
+          </li>
+        </sc-for>
+      </ol>
+      <div style="margin-top: 8px">
+        <label for="note" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">오늘 특이사항</label>
+        <input id="note" type="text" placeholder="오늘 특이사항 (예: 오후 바람 세면 인양 중지)" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 14px; border: 0; border-radius: 12px; background: #F2F4F6; font: inherit; font-size: 15px; color: #191F28">
+      </div>
+    </section>
+
+    <div aria-hidden="true" style="height: 10px; background: #F2F4F6"></div>
+
+    <section aria-label="참석" style="padding: 8px 0">
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 0 20px">
+        <span style="flex: 1; min-width: 0">
+          <span style="display: block; font-size: 16px; font-weight: 500">참석 확인 <b style="color: #2B63D9">7</b> / 10명</span>
+        </span>
+        <a href="V2WorkerView.dc.html" style="flex: none; height: 36px; padding: 0 12px; border-radius: 8px; background: #F2F4F6; color: #333D4B; display: flex; align-items: center; font-size: 14px; font-weight: 500; text-decoration: none">QR 띄우기</a>
+      </div>
+      <button type="button" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 20px; border: 0; background: transparent; font: inherit; color: #191F28; text-align: left; cursor: pointer">
+        <span style="flex: 1; font-size: 15px; color: #4E5968">근로자 휴대폰에 보이는 언어</span>
+        <span style="font-size: 15px; font-weight: 500">한국어 외 2개</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </section>
+  </main>
+
+  <div style="padding: 12px 20px 24px">
+    <button type="button" style="width: 100%; height: 56px; border: 0; border-radius: 14px; background: #2B63D9; color: #FFFFFF; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer">저장하고 단톡방에 공유</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1060}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { picked: ['비계 작업', '자재 인양'] };
+  }
+  renderVals() {
+    const all = {
+      '비계 작업': [
+        { type: '떨어짐', short: '떨어짐', d: 'falling', risk: '작업발판 끝에 난간 없는 곳이 있어요', fix: '동쪽 끝 2m는 난간 달기 전까지 들어가지 않기' },
+        { type: '떨어짐', short: '떨어짐', d: 'falling', risk: '안전대를 안 걸고 옮겨 다녀요', fix: '이동할 때도 구명줄에 걸기, 반장이 시작 전 확인' }
+      ],
+      '외벽 도장': [
+        { type: '화학물질', short: '화학물질', d: 'science', risk: '도료 냄새를 오래 맡아요', fix: '방독마스크 쓰기, 막힌 쪽은 환기 먼저' }
+      ],
+      '자재 인양': [
+        { type: '물체에 맞음', short: '맞음', d: 'package_2', risk: '인양물 아래로 사람이 지나가요', fix: '인양 반경에 줄 치기, 유도자 1명 두기' }
+      ]
+    };
+    const order = ['비계 작업', '외벽 도장', '자재 인양'];
+    const picked = this.state.picked;
+    let risks = [];
+    order.forEach((k) => { if (picked.indexOf(k) !== -1) risks = risks.concat(all[k]); });
+    risks = risks.map((r, i) => ({ ...r, no: i + 1 }));
+    const tasks = order.map((label) => {
+      const on = picked.indexOf(label) !== -1;
+      return {
+        label,
+        checked: on ? 'true' : 'false',
+        box: 'flex: none; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: #2B63D9' : 'background: #D1D6DB'),
+        toggle: () => this.setState({ picked: on ? picked.filter((p) => p !== label) : picked.concat([label]) })
+      };
+    });
+    return { tasks, risks, count: risks.length };
+  }
+}
+</script>
+</body>
+</html>

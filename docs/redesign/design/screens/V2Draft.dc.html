@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>AI 초안 만들기</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=air,content_cut,destruction,electric_bolt,falling,local_fire_department,package_2,precision_manufacturing,science,warning,water_drop&amp;display=block" rel="stylesheet">
+<style>
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+a{color:#191F28}a:hover{color:#000}
+@keyframes draftspin{to{transform:rotate(360deg)}}
+@keyframes draftfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 1120px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #191F28; letter-spacing: -0.01em">
+
+  <header style="display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; padding: 4px">
+    <a href="V2Check.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #191F28">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <div style="text-align: center; font-size: 16px; font-weight: 700">AI 초안</div>
+    <div style="text-align: center; font-size: 14px; color: #6B7684">3/4</div>
+  </header>
+  <div role="progressbar" aria-label="평가 단계" aria-valuemin="1" aria-valuemax="4" aria-valuenow="3" style="height: 3px; background: #F2F4F6; display: flex"><span style="{{barStyle}}"></span></div>
+
+  <main style="flex: 1; display: flex; flex-direction: column">
+    <section style="padding: 24px 20px 4px" aria-live="polite">
+      <h1 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 700; letter-spacing: -0.02em; white-space: pre-line">{{title}}</h1>
+      <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #6B7684">점검 7개 · 사진 9장 · 면담 1건 · 법령 12조항</p>
+    </section>
+
+    <ol aria-label="초안 만드는 순서" style="list-style: none; margin: 16px 0 0; padding: 0 20px">
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+        <li style="display: flex; gap: 14px; align-items: flex-start; padding: 12px 0">
+          <span style="{{s.markStyle}}">
+            <sc-if value="{{s.done}}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if>
+          </span>
+          <span style="flex: 1; min-width: 0">
+            <span style="{{s.titleStyle}}">{{s.title}}</span>
+            <span style="display: block; font-size: 13px; line-height: 1.5; color: #6B7684; margin-top: 2px">{{s.detail}}</span>
+          </span>
+        </li>
+      </sc-for>
+    </ol>
+
+    <sc-if value="{{done}}" hint-placeholder-val="{{ true }}">
+      <div style="animation: draftfade 0.35s ease-out both">
+        <div aria-hidden="true" style="height: 10px; margin-top: 12px; background: #F2F4F6"></div>
+        <section aria-label="초안 결과" style="padding: 20px 20px 4px">
+          <div style="display: flex; align-items: baseline; justify-content: space-between">
+            <h2 style="margin: 0; font-size: 17px; font-weight: 700">위험요인 7개</h2>
+            <span style="font-size: 13px; color: #6B7684">AI 1번 사용 · 오늘 9번 남음</span>
+          </div>
+          <div role="img" aria-label="높음 3개, 중간 2개, 낮음 2개" style="display: flex; gap: 2px; height: 8px; margin-top: 12px; border-radius: 4px; overflow: hidden">
+            <span style="flex: 3; background: #D92D20"></span><span style="flex: 2; background: #F79009"></span><span style="flex: 2; background: #D1D6DB"></span>
+          </div>
+          <div style="display: flex; gap: 14px; margin-top: 8px; font-size: 14px; color: #4E5968">
+            <span>높음 <b style="color: #191F28">3</b></span><span>중간 <b style="color: #191F28">2</b></span><span>낮음 <b style="color: #191F28">2</b></span>
+          </div>
+        </section>
+
+        <section aria-label="사람이 꼭 볼 것" style="padding: 16px 0 8px">
+          <h2 style="margin: 0; padding: 0 20px 4px; font-size: 17px; font-weight: 700">사람이 꼭 볼 것 3개</h2>
+          <a href="V2Check.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 20px; text-decoration: none; color: #191F28">
+            <span style="flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size: 22px; color: #4E5968">package_2</span><span style="font-size: 11px; color: #6B7684">맞음</span></span>
+            <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 500">인양물 아래 출입금지</span><span style="display: block; font-size: 13px; color: #B54708; margin-top: 2px">점검에서 ‘모르겠어요’로 답했어요</span></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+          <a href="V2Detail.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 20px; text-decoration: none; color: #191F28">
+            <span style="flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size: 22px; color: #4E5968">science</span><span style="font-size: 11px; color: #6B7684">화학물질</span></span>
+            <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 500">도료 유기용제 증기 흡입</span><span style="display: block; font-size: 13px; color: #B54708; margin-top: 2px">앱 법령 표에 없어요 · 근거 조항 확인</span></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+          <a href="V2Detail.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 20px; text-decoration: none; color: #191F28">
+            <span style="flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size: 22px; color: #4E5968">destruction</span><span style="font-size: 11px; color: #6B7684">무너짐</span></span>
+            <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 500">비계 벽이음·받침 상태</span><span style="display: block; font-size: 13px; color: #B54708; margin-top: 2px">사진이 흐려서 AI가 확신하지 못했어요</span></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </section>
+      </div>
+    </sc-if>
+  </main>
+
+  <div style="display: flex; gap: 8px; padding: 12px 20px 24px">
+    <button type="button" onClick="{{replay}}" style="flex: 0 0 104px; height: 56px; border: 0; border-radius: 14px; background: #F2F4F6; color: #333D4B; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer">다시 보기</button>
+    <a href="V2Result.dc.html" aria-disabled="{{ctaDisabled}}" style="{{ctaStyle}}">{{cta}}</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1120}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 0 };
+    this.timers = [];
+  }
+  componentDidMount() { this.run(); }
+  componentWillUnmount() { this.timers.forEach((t) => clearTimeout(t)); }
+  run() {
+    this.timers.forEach((t) => clearTimeout(t));
+    this.timers = [1, 2, 3, 4].map((n) => setTimeout(() => this.setState({ step: n }), n * 900));
+  }
+  renderVals() {
+    const step = this.state.step;
+    const list = [
+      { title: '위험요인 정리', detail: '7개 · 법령 표 밖 위험 2개 포함' },
+      { title: '사진에서 위험 위치 찾기', detail: '사진 3장에 위치 표시' },
+      { title: '판정', detail: '등급은 AI가 아니라 판단법 표로 계산' },
+      { title: '대책 쓰기', detail: '설비 → 관리 → 보호구 순' }
+    ];
+    const steps = list.map((s, i) => {
+      const done = i < step;
+      const running = i === step;
+      return {
+        title: s.title, detail: s.detail, done,
+        markStyle: 'flex: none; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; margin-top: 1px; display: flex; align-items: center; justify-content: center; ' +
+          (done ? 'background: #2B63D9' : running ? 'border: 2.5px solid #D6E2FA; border-top-color: #2B63D9; animation: draftspin 0.8s linear infinite' : 'border: 2px solid #E5E8EB'),
+        titleStyle: 'display: block; font-size: 16px; font-weight: ' + (done || running ? '700; color: #191F28' : '500; color: #6B7684')
+      };
+    });
+    const done = step >= 4;
+    return {
+      steps, done,
+      title: done ? '초안이 완성됐어요\n이제 사람이 확인할 차례예요' : 'AI가 위험성평가\n초안을 만들고 있어요',
+      barStyle: 'width: ' + (50 + step * 6.25) + '%; background: #2B63D9; transition: width 0.4s',
+      cta: done ? '판정 확인하기' : '만드는 중…',
+      ctaDisabled: done ? 'false' : 'true',
+      ctaStyle: 'flex: 1; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; text-decoration: none; ' + (done ? 'background: #2B63D9; color: #FFFFFF' : 'background: #E5E8EB; color: #6B7684; pointer-events: none'),
+      replay: () => { this.setState({ step: 0 }); this.run(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

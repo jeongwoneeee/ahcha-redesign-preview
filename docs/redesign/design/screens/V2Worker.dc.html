@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>근로자 위험 제보</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=air,content_cut,destruction,electric_bolt,falling,local_fire_department,package_2,precision_manufacturing,science,warning,water_drop&amp;display=block" rel="stylesheet">
+<style>
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+a{color:#191F28}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 960px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #191F28; letter-spacing: -0.01em">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px 0 20px">
+    <span style="font-size: 14px; color: #6B7684">OO건설 3층 외벽 현장</span>
+    <label style="display: flex; align-items: center; gap: 4px; min-height: 44px; font-size: 14px; color: #4E5968">
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">언어</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+      <select style="border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 500; color: #191F28">
+        <option>한국어</option>
+        <option>베트남어</option>
+        <option>네팔어</option>
+        <option>캄보디아어</option>
+      </select>
+    </label>
+  </header>
+
+  <main style="flex: 1; display: flex; flex-direction: column; gap: 24px; padding: 12px 20px 16px">
+    <section>
+      <h1 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 700; letter-spacing: -0.02em">위험한 곳을 알려 주세요</h1>
+      <p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: #6B7684">이름 없이 보내져요</p>
+    </section>
+
+    <button type="button" style="height: 160px; border: 0; border-radius: 14px; background: #F2F4F6; font: inherit; color: #333D4B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      <span style="font-size: 16px; font-weight: 700">사진 찍기</span>
+    </button>
+
+    <fieldset style="margin: 0; padding: 0; border: 0">
+      <legend style="padding: 0; margin-bottom: 10px; font-size: 16px; font-weight: 700">어떤 위험인가요?</legend>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{kinds}}" as="k" hint-placeholder-count="6">
+          <button type="button" role="radio" aria-checked="{{k.checked}}" onClick="{{k.pick}}" style="{{k.style}}"><span class="material-symbols-rounded" aria-hidden="true" style="flex: none; font-size: 22px">{{k.d}}</span>{{k.label}}</button>
+        </sc-for>
+      </div>
+    </fieldset>
+
+    <fieldset style="margin: 0; padding: 0; border: 0">
+      <legend style="padding: 0; margin-bottom: 10px; font-size: 16px; font-weight: 700">다칠 뻔했나요?</legend>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; padding: 3px; border-radius: 12px; background: #F2F4F6">
+        <sc-for list="{{near}}" as="n" hint-placeholder-count="2">
+          <button type="button" role="radio" aria-checked="{{n.checked}}" onClick="{{n.pick}}" style="{{n.style}}">{{n.label}}</button>
+        </sc-for>
+      </div>
+    </fieldset>
+
+    <div>
+      <label for="desc" style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 700">한 줄 설명 <span style="font-size: 14px; font-weight: 400; color: #6B7684">안 써도 돼요</span></label>
+      <input id="desc" type="text" placeholder="예: 2층 계단 옆에 페인트가 흘러 있어요" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 14px; border: 0; border-radius: 12px; background: #F2F4F6; font: inherit; font-size: 16px; color: #191F28">
+    </div>
+  </main>
+
+  <div style="padding: 12px 20px 24px">
+    <button type="button" style="width: 100%; height: 56px; border: 0; border-radius: 14px; background: #2B63D9; color: #FFFFFF; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer">보내기</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { kind: '미끄러워요', near: 'yes' };
+  }
+  renderVals() {
+    const base = 'display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 6px 12px; border-radius: 12px; font: inherit; font-size: 15px; text-align: left; cursor: pointer; ';
+    const kinds = [
+      ['떨어질 것 같아요', 'falling'],
+      ['물건이 떨어져요', 'package_2'],
+      ['미끄러워요', 'water_drop'],
+      ['끼일 것 같아요', 'precision_manufacturing'],
+      ['냄새·연기가 나요', 'air'],
+      ['그 밖의 위험', 'warning']
+    ].map(([label, d]) => {
+      const sel = this.state.kind === label;
+      return {
+        label,
+        d,
+        checked: sel ? 'true' : 'false',
+        style: base + (sel ? 'background: #EDF2FD; color: #1E4DB0; border: 1.5px solid #2B63D9; font-weight: 700' : 'background: #FFFFFF; color: #333D4B; border: 1px solid #E5E8EB; font-weight: 500'),
+        pick: () => this.setState({ kind: label })
+      };
+    });
+    const segBase = 'height: 44px; border: 0; border-radius: 9px; font: inherit; font-size: 15px; cursor: pointer; ';
+    const near = [{ id: 'yes', label: '네, 다칠 뻔했어요' }, { id: 'no', label: '아니요' }].map((n) => {
+      const sel = this.state.near === n.id;
+      return {
+        label: n.label,
+        checked: sel ? 'true' : 'false',
+        style: segBase + (sel ? 'background: #FFFFFF; color: #191F28; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,0.12)' : 'background: transparent; color: #4E5968; font-weight: 500'),
+        pick: () => this.setState({ near: n.id })
+      };
+    });
+    return { kinds, near };
+  }
+}
+</script>
+</body>
+</html>

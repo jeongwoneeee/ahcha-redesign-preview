@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>지난 평가로 다시 평가</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=air,content_cut,destruction,electric_bolt,falling,local_fire_department,package_2,precision_manufacturing,science,warning,water_drop&amp;display=block" rel="stylesheet">
+<style>
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+a{color:#191F28}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 1200px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #191F28; letter-spacing: -0.01em">
+
+  <header style="display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; padding: 4px">
+    <a href="V2Home.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #191F28">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <div style="text-align: center; font-size: 16px; font-weight: 700">새 평가</div>
+    <div></div>
+  </header>
+
+  <main style="flex: 1; display: flex; flex-direction: column">
+    <section style="padding: 16px 20px 8px">
+      <h1 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 700; letter-spacing: -0.02em">어떤 평가를 할까요?</h1>
+    </section>
+
+    <div role="radiogroup" aria-label="평가 구분" style="padding: 0 20px">
+      <sc-for list="{{types}}" as="t" hint-placeholder-count="2">
+        <button type="button" role="radio" aria-checked="{{t.checked}}" onClick="{{t.pick}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0; border: 0; border-bottom: 1px solid #F2F4F6; background: transparent; font: inherit; color: #191F28; text-align: left; cursor: pointer">
+          <span style="flex: 1; min-width: 0">
+            <span style="display: block; font-size: 16px; font-weight: 500">{{t.title}}</span>
+            <span style="display: block; font-size: 13px; color: #6B7684; margin-top: 2px">{{t.desc}}</span>
+          </span>
+          <span style="{{t.radio}}"></span>
+        </button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{isAdhoc}}" hint-placeholder-val="{{ true }}">
+      <section style="padding: 20px 20px 4px">
+        <h2 style="margin: 0 0 10px; font-size: 14px; font-weight: 500; color: #6B7684">다시 평가하는 이유</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{reasons}}" as="r" hint-placeholder-count="6">
+            <button type="button" role="checkbox" aria-checked="{{r.checked}}" onClick="{{r.toggle}}" style="{{r.style}}">{{r.label}}</button>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <div aria-hidden="true" style="height: 10px; margin-top: 20px; background: #F2F4F6"></div>
+
+    <section aria-label="불러온 위험요인" style="padding: 20px 0 8px">
+      <div style="padding: 0 20px">
+        <div style="font-size: 14px; color: #6B7684">11월 정기평가에서 불러왔어요</div>
+        <div style="font-size: 18px; font-weight: 700; margin-top: 4px">17개 중 5개만 다시 점검해요</div>
+      </div>
+      <h3 style="margin: 0; padding: 16px 20px 4px; font-size: 14px; font-weight: 700; color: #2B63D9">다시 점검 5</h3>
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 20px">
+        <span style="flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size: 22px; color: #4E5968">electric_bolt</span><span style="font-size: 11px; color: #6B7684">감전</span></span>
+        <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 500">분전반 덮개 파손</span><span style="display: block; font-size: 13px; color: #6B7684; margin-top: 2px">조치 기한이 지났어요</span></span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 20px">
+        <span style="flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size: 22px; color: #4E5968">falling</span><span style="font-size: 11px; color: #6B7684">떨어짐</span></span>
+        <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 500">사다리 미끄럼</span><span style="display: block; font-size: 13px; color: #6B7684; margin-top: 2px">조치하는 중</span></span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 20px">
+        <span style="flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size: 22px; color: #4E5968">local_fire_department</span><span style="font-size: 11px; color: #6B7684">화재</span></span>
+        <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 500">도료 보관소 소화기</span><span style="display: block; font-size: 13px; color: #6B7684; margin-top: 2px">고친 뒤 상태 확인</span></span>
+      </div>
+      <button type="button" style="width: 100%; min-height: 44px; padding: 0 20px; border: 0; background: transparent; font: inherit; font-size: 14px; color: #2B63D9; text-align: left; cursor: pointer">2개 더 보기</button>
+
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 20px; border-top: 1px solid #F2F4F6; margin-top: 4px">
+        <span style="flex: 1; font-size: 15px">그대로 이어 쓰기</span>
+        <span style="font-size: 14px; color: #6B7684">11개 · 바뀐 것 없음</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 20px; border-top: 1px solid #F2F4F6">
+        <span style="flex: 1; font-size: 15px">빼기</span>
+        <span style="font-size: 14px; color: #6B7684">1개 · 용접 작업 끝남</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </div>
+    </section>
+  </main>
+
+  <div style="padding: 12px 20px 24px">
+    <a href="{{ctaHref}}" style="height: 56px; border-radius: 14px; background: #2B63D9; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; text-decoration: none">{{cta}}</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { type: 'adhoc', reasons: ['새 작업'] };
+  }
+  renderVals() {
+    const types = [
+      { id: 'adhoc', title: '수시평가', desc: '작업·설비가 바뀌었거나 사고가 났을 때' },
+      { id: 'regular', title: '정기평가', desc: '매년 1회 이상' }
+    ].map((t) => {
+      const on = this.state.type === t.id;
+      return {
+        title: t.title, desc: t.desc,
+        checked: on ? 'true' : 'false',
+        radio: 'flex: none; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; ' + (on ? 'border: 7px solid #2B63D9' : 'border: 2px solid #D1D6DB'),
+        pick: () => this.setState({ type: t.id })
+      };
+    });
+    const picked = this.state.reasons;
+    const reasons = ['새 작업', '설비·기계 변경', '재료 변경', '작업 방법 변경', '사고·아차사고', '근로자 제보'].map((label) => {
+      const on = picked.indexOf(label) !== -1;
+      return {
+        label,
+        checked: on ? 'true' : 'false',
+        style: 'min-height: 40px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; ' + (on ? 'background: #EDF2FD; color: #1E4DB0; border: 1.5px solid #2B63D9; font-weight: 700' : 'background: #FFFFFF; color: #333D4B; border: 1px solid #E5E8EB; font-weight: 500'),
+        toggle: () => this.setState({ reasons: on ? picked.filter((p) => p !== label) : picked.concat([label]) })
+      };
+    });
+    const newWork = this.state.type === 'adhoc' && picked.indexOf('새 작업') !== -1;
+    return {
+      types, reasons,
+      isAdhoc: this.state.type === 'adhoc',
+      cta: newWork ? '다음: 새 작업 고르기' : '다시 점검 5개 시작',
+      ctaHref: newWork ? 'V2Work.dc.html' : 'V2Check.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>

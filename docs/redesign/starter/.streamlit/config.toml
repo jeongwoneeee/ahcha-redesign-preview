@@ -1,0 +1,30 @@
+# 새 디자인 테마 (docs/redesign/docs/04_디자인_시스템.md)
+# 강조색은 파랑 하나. 빨강·주황은 위험도 표시에만 쓰고 여기 넣지 않는다.
+
+[theme]
+base = "light"
+primaryColor = "#2B63D9"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F4F6"
+textColor = "#191F28"
+linkColor = "#2B63D9"
+borderColor = "#E5E8EB"
+# 글꼴(Noto Sans KR)은 ui/style.css에서 불러온다
+font = "sans-serif"
+baseRadius = "12px"
+showWidgetBorder = false
+
+
+[theme.sidebar]
+backgroundColor = "#F7F8FA"
+secondaryBackgroundColor = "#FFFFFF"
+
+[client]
+# Streamlit 기본 메뉴·툴바 줄이기 (Fork, GitHub 아이콘 등)
+toolbarMode = "minimal"
+# 메뉴는 st.navigation(position="hidden") + st.page_link 로 직접 만든다.
+# 메뉴를 직접 만들면(07 문서 1단계) 아래 줄의 # 을 지운다
+# showSidebarNavigation = false
+
+[server]
+maxUploadSize = 20

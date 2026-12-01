@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>데스크톱 AI 초안 만들기</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=air,content_cut,destruction,electric_bolt,falling,local_fire_department,package_2,precision_manufacturing,science,warning,water_drop&amp;display=block" rel="stylesheet">
+<style>
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+a{color:#2B63D9}a:hover{color:#1E4DB0}
+@keyframes draftspin{to{transform:rotate(360deg)}}
+@keyframes draftfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F7F8FA; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #191F28; letter-spacing: -0.01em">
+
+  <aside style="flex: 1 1 220px; max-width: 248px; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E5E8EB; padding: 20px 12px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; align-items: center; gap: 8px; padding: 0 8px">
+      <span style="width: 22px; height: 22px; border-radius: 6px; background: #2B63D9; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <span style="font-size: 15px; font-weight: 700">위험성평가 도우미</span>
+    </div>
+    <button type="button" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px; border: 1px solid #E5E8EB; border-radius: 10px; background: #FFFFFF; font: inherit; color: #191F28; text-align: left; cursor: pointer">
+      <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 700">3층 외벽 도장 현장</span><span style="display: block; font-size: 12px; color: #6B7684; margin-top: 1px">OO건설 · 건설업 10명</span></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>
+    </button>
+    <nav aria-label="주 메뉴" style="display: flex; flex-direction: column; gap: 2px">
+      <a href="V2Desktop.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: 8px; color: #4E5968; font-size: 14px; font-weight: 500; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>홈</a>
+      <a href="V2DWork.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: 8px; background: #F2F4F6; color: #191F28; font-size: 14px; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg>평가</a>
+      <a href="V2DActions.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: 8px; color: #4E5968; font-size: 14px; font-weight: 500; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span style="flex: 1">조치</span><span style="font-size: 12px; color: #6B7684">4</span></a>
+      <a href="V2DTbm.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: 8px; color: #4E5968; font-size: 14px; font-weight: 500; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.5 4.5 4"/></svg>TBM 일지</a>
+      <a href="V2DWorker.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: 8px; color: #4E5968; font-size: 14px; font-weight: 500; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span style="flex: 1">근로자 제보</span><span style="min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #2B63D9; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span></a>
+      <a href="V2DRecords.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: 8px; color: #4E5968; font-size: 14px; font-weight: 500; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg>보고서·기록</a>
+    </nav>
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: 2px; border-top: 1px solid #E5E8EB; padding-top: 12px">
+      <a href="V2Desktop.dc.html" style="display: flex; align-items: center; min-height: 36px; padding: 0 10px; color: #6B7684; font-size: 13px; text-decoration: none">사업장 설정</a>
+      <a href="V2Desktop.dc.html" style="display: flex; align-items: center; min-height: 36px; padding: 0 10px; color: #6B7684; font-size: 13px; text-decoration: none">사용 방법</a>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 40px 48px">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+
+      <header style="display: flex; flex-direction: column; gap: 16px">
+        <div style="font-size: 13px; color: #6B7684">평가 › 수시평가 · 12월 1일 시작</div>
+        <ol aria-label="평가 단계" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 28px; border-bottom: 1px solid #E5E8EB">
+          <li><a href="V2DWork.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 10px 0; color: #4E5968; font-size: 14px; font-weight: 500; text-decoration: none"><span style="width: 20px; height: 20px; border-radius: 50%; background: #2B63D9; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>작업</a></li>
+          <li><a href="V2DCheck.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 10px 0; color: #4E5968; font-size: 14px; font-weight: 500; text-decoration: none"><span style="width: 20px; height: 20px; border-radius: 50%; background: #2B63D9; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>현장 점검</a></li>
+          <li><a href="V2DDraft.dc.html" aria-current="step" style="display: flex; align-items: center; gap: 8px; padding: 10px 0; margin-bottom: -1px; border-bottom: 2px solid #191F28; color: #191F28; font-size: 14px; font-weight: 700; text-decoration: none"><span style="width: 20px; height: 20px; border-radius: 50%; background: #191F28; color: #FFFFFF; font-size: 12px; display: flex; align-items: center; justify-content: center">3</span>판정 · AI 초안</a></li>
+          <li><a href="V2DReport.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 10px 0; color: #6B7684; font-size: 14px; font-weight: 500; text-decoration: none"><span style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid #D1D6DB; font-size: 12px; display: flex; align-items: center; justify-content: center">4</span>보고서</a></li>
+        </ol>
+      </header>
+
+      <div aria-live="polite">
+        <h1 style="margin: 0; font-size: 28px; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em">{{title}}</h1>
+        <p style="margin: 6px 0 0; font-size: 15px; color: #6B7684">점검 7개 · 사진 9장 · 면담 1건 · 법령 12조항</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <section aria-label="초안 만드는 순서" style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E8EB; border-radius: 14px; padding: 12px 24px">
+          <ol style="list-style: none; margin: 0; padding: 0">
+            <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+              <li style="{{s.rowStyle}}">
+                <span style="{{s.markStyle}}">
+                  <sc-if value="{{s.done}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if>
+                </span>
+                <span style="flex: 1; min-width: 0">
+                  <span style="{{s.titleStyle}}">{{s.title}}</span>
+                  <span style="display: block; font-size: 13px; line-height: 1.5; color: #6B7684; margin-top: 2px">{{s.detail}}</span>
+                </span>
+              </li>
+            </sc-for>
+          </ol>
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 0 6px; border-top: 1px solid #F2F4F6; font-size: 13px; color: #6B7684">
+            <span>AI 1번 사용 · 오늘 9번 남음</span>
+            <button type="button" onClick="{{replay}}" style="padding: 0; border: 0; background: transparent; font: inherit; font-size: 13px; color: #2B63D9; cursor: pointer">다시 보기</button>
+          </div>
+        </section>
+
+        <section aria-label="초안 결과" style="flex: 2 1 480px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E8EB; border-radius: 14px; overflow: hidden">
+          <sc-if value="{{notDone}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 48px 24px; text-align: center; font-size: 15px; color: #6B7684">다 만들면 여기에 결과가 나와요</div>
+          </sc-if>
+          <sc-if value="{{done}}" hint-placeholder-val="{{ true }}">
+            <div style="animation: draftfade 0.35s ease-out both">
+              <div style="padding: 20px 24px">
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+                  <h2 style="margin: 0; font-size: 17px; font-weight: 700">위험요인 7개</h2>
+                </div>
+                <div role="img" aria-label="높음 3개, 중간 2개, 낮음 2개" style="display: flex; gap: 2px; height: 8px; margin-top: 12px; border-radius: 4px; overflow: hidden">
+                  <span style="flex: 3; background: #D92D20"></span><span style="flex: 2; background: #F79009"></span><span style="flex: 2; background: #D1D6DB"></span>
+                </div>
+                <div style="display: flex; gap: 16px; margin-top: 8px; font-size: 14px; color: #4E5968">
+                  <span>높음 <b style="color: #191F28">3</b></span><span>중간 <b style="color: #191F28">2</b></span><span>낮음 <b style="color: #191F28">2</b></span>
+                </div>
+              </div>
+              <div style="padding: 4px 24px 8px; border-top: 1px solid #F2F4F6">
+                <h3 style="margin: 14px 0 4px; font-size: 15px; font-weight: 700">사람이 꼭 볼 것 3개</h3>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0">
+                  <span style="flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size: 22px; color: #4E5968">package_2</span><span style="font-size: 11px; color: #6B7684">맞음</span></span>
+                  <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 500">인양물 아래 출입금지</span><span style="display: block; font-size: 13px; color: #B54708; margin-top: 2px">점검에서 ‘모르겠어요’로 답했어요</span></span>
+                  <a href="V2DCheck.dc.html" style="flex: none; height: 32px; padding: 0 12px; border-radius: 8px; background: #F2F4F6; color: #333D4B; display: flex; align-items: center; font-size: 13px; font-weight: 500; text-decoration: none">답하기</a>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #F2F4F6">
+                  <span style="flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size: 22px; color: #4E5968">science</span><span style="font-size: 11px; color: #6B7684">화학물질</span></span>
+                  <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 500">도료 유기용제 증기 흡입</span><span style="display: block; font-size: 13px; color: #B54708; margin-top: 2px">앱 법령 표에 없어요 · 근거 조항 확인</span></span>
+                  <a href="V2DResult.dc.html" style="flex: none; height: 32px; padding: 0 12px; border-radius: 8px; background: #F2F4F6; color: #333D4B; display: flex; align-items: center; font-size: 13px; font-weight: 500; text-decoration: none">확인하기</a>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #F2F4F6">
+                  <span style="flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size: 22px; color: #4E5968">destruction</span><span style="font-size: 11px; color: #6B7684">무너짐</span></span>
+                  <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 500">비계 벽이음·받침 상태</span><span style="display: block; font-size: 13px; color: #B54708; margin-top: 2px">사진이 흐려서 AI가 확신하지 못했어요</span></span>
+                  <a href="V2DResult.dc.html" style="flex: none; height: 32px; padding: 0 12px; border-radius: 8px; background: #F2F4F6; color: #333D4B; display: flex; align-items: center; font-size: 13px; font-weight: 500; text-decoration: none">확인하기</a>
+                </div>
+              </div>
+              <div style="display: flex; justify-content: flex-end; padding: 16px 24px; border-top: 1px solid #F2F4F6">
+                <a href="V2DResult.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 10px; background: #2B63D9; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none">판정 확인하기</a>
+              </div>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 0 };
+    this.timers = [];
+  }
+  componentDidMount() { this.run(); }
+  componentWillUnmount() { this.timers.forEach((t) => clearTimeout(t)); }
+  run() {
+    this.timers.forEach((t) => clearTimeout(t));
+    this.timers = [1, 2, 3, 4].map((n) => setTimeout(() => this.setState({ step: n }), n * 900));
+  }
+  renderVals() {
+    const step = this.state.step;
+    const list = [
+      { title: '위험요인 정리', detail: '7개 · 법령 표 밖 위험 2개 포함' },
+      { title: '사진에서 위험 위치 찾기', detail: '사진 3장에 위치 표시' },
+      { title: '판정', detail: '등급은 AI가 아니라 판단법 표로 계산' },
+      { title: '대책 쓰기', detail: '설비 → 관리 → 보호구 순' }
+    ];
+    const steps = list.map((s, i) => {
+      const done = i < step;
+      const running = i === step;
+      return {
+        title: s.title, detail: s.detail, done,
+        rowStyle: 'display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; ' + (i > 0 ? 'border-top: 1px solid #F2F4F6' : ''),
+        markStyle: 'flex: none; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; margin-top: 1px; display: flex; align-items: center; justify-content: center; ' +
+          (done ? 'background: #2B63D9' : running ? 'border: 2.5px solid #D6E2FA; border-top-color: #2B63D9; animation: draftspin 0.8s linear infinite' : 'border: 2px solid #E5E8EB'),
+        titleStyle: 'display: block; font-size: 15px; font-weight: ' + (done || running ? '700; color: #191F28' : '500; color: #6B7684')
+      };
+    });
+    const done = step >= 4;
+    return {
+      steps, done, notDone: !done,
+      title: done ? '초안이 완성됐어요. 이제 사람이 확인할 차례예요' : 'AI가 위험성평가 초안을 만들고 있어요',
+      replay: () => { this.setState({ step: 0 }); this.run(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

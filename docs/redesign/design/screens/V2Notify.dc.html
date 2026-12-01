@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>알림 설정</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+a{color:#191F28}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 1080px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #191F28; letter-spacing: -0.01em">
+
+  <header style="display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; padding: 4px">
+    <a href="V2Actions.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #191F28">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <div style="text-align: center; font-size: 16px; font-weight: 700">알림 설정</div>
+    <div></div>
+  </header>
+
+  <main style="flex: 1; display: flex; flex-direction: column">
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+      <section style="padding: 16px 0 8px; border-bottom: 10px solid #F2F4F6">
+        <h2 style="margin: 0; padding: 0 20px 4px; font-size: 14px; font-weight: 500; color: #6B7684">{{g.title}}</h2>
+        <sc-for list="{{g.items}}" as="t" hint-placeholder-count="3">
+          <button type="button" role="switch" aria-checked="{{t.checked}}" onClick="{{t.toggle}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 20px; border: 0; background: transparent; font: inherit; color: #191F28; text-align: left; cursor: pointer">
+            <span style="flex: 1; min-width: 0">
+              <span style="display: block; font-size: 16px">{{t.label}}</span>
+              <span style="display: block; font-size: 13px; color: #6B7684; margin-top: 2px">{{t.when}}</span>
+            </span>
+            <span style="{{t.track}}"><span style="{{t.knob}}"></span></span>
+          </button>
+        </sc-for>
+      </section>
+    </sc-for>
+
+    <section style="padding: 16px 0 8px">
+      <h2 style="margin: 0; padding: 0 20px 4px; font-size: 14px; font-weight: 500; color: #6B7684">보내는 방법</h2>
+      <button type="button" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 20px; border: 0; background: transparent; font: inherit; color: #191F28; text-align: left; cursor: pointer">
+        <span style="flex: 1; font-size: 16px">카카오톡</span>
+        <span style="font-size: 14px; color: #6B7684">안 되면 문자</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button type="button" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 20px; border: 0; background: transparent; font: inherit; color: #191F28; text-align: left; cursor: pointer">
+        <span style="flex: 1; font-size: 16px">받는 근로자</span>
+        <span style="font-size: 14px; color: #6B7684">10명 중 8명 연락처 있음</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <p style="margin: 4px 20px 0; padding: 12px 14px; border-radius: 12px; background: #F2F4F6; font-size: 13px; line-height: 1.5; color: #4E5968">연락처가 없는 2명은 현장 게시판 QR로 받아요</p>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { off: ['sum'] };
+  }
+  renderVals() {
+    const off = this.state.off;
+    const defs = [
+      { title: '조치 담당에게', items: [
+        { id: 'due', label: '기한 하루 전', when: '아침 8시' },
+        { id: 'late', label: '기한이 지나면', when: '고칠 때까지 매일 아침 8시' },
+        { id: 'assign', label: '조치를 맡게 되면', when: '바로' }
+      ] },
+      { title: '근로자에게', items: [
+        { id: 'plan', label: '평가 일정', when: '평가를 시작할 때' },
+        { id: 'result', label: '평가 결과', when: '평가를 마치면, 각자의 언어로' },
+        { id: 'tbm', label: '오늘 TBM 내용', when: '매일 아침 7시 30분' }
+      ] },
+      { title: '나에게', items: [
+        { id: 'report', label: '새 근로자 제보', when: '바로' },
+        { id: 'sum', label: '하루 요약', when: '매일 저녁 6시 · 기한 지난 조치, 안 쓴 TBM' }
+      ] }
+    ];
+    const groups = defs.map((g) => ({
+      title: g.title,
+      items: g.items.map((t) => {
+        const on = off.indexOf(t.id) === -1;
+        return {
+          label: t.label, when: t.when,
+          checked: on ? 'true' : 'false',
+          track: 'flex: none; width: 48px; height: 28px; box-sizing: border-box; border-radius: 14px; padding: 3px; display: flex; transition: background 0.2s; ' + (on ? 'background: #2B63D9; justify-content: flex-end' : 'background: #D1D6DB; justify-content: flex-start'),
+          knob: 'width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.2)',
+          toggle: () => this.setState({ off: on ? off.concat([t.id]) : off.filter((x) => x !== t.id) })
+        };
+      })
+    }));
+    return { groups };
+  }
+}
+</script>
+</body>
+</html>

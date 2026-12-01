@@ -1,0 +1,284 @@
+"""5단계 위험성평가 결과를 엑셀 보고서로 만든다. (② AI·배포, 이슈 #17)
+
+틀: report/양식/보고서양식_v3.xlsx
+    = ① PM의 보고서 양식 예시 v3 (docs/01_기획및회의/기획/2026-11-19_보고서양식_예시_v3.xlsx)를 그대로 복사한 것.
+    ① PM의 수식·목록·색깔·메모를 그대로 쓰고, 예시 내용만 지운 뒤 우리 결과를 채운다.
+
+채우는 시트: 기본정보, 근로자 청취(1단계 청취 칸, #53), 위험성평가표, 감소대책 실행계획, 판정기준
+그대로 두는 시트: 면담 기록지, 참여 명단 (빈 인쇄용, 앱에서 이름·서명을 받지 않음)
+
+위험성·허용 여부·수정 여부·조치 기한은 엑셀 수식이 계산한다 (엑셀에서 목록을 바꾸면 바로 바뀌게).
+"""
+
+import re
+import zipfile
+from copy import copy
+from datetime import date
+from io import BytesIO
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+from openpyxl import load_workbook
+from openpyxl.comments import Comment
+from openpyxl.formatting.rule import CellIsRule
+from openpyxl.styles import Font, PatternFill
+
+from ai import interview as IV
+from ai import judgment as J
+from ai.common import PROJECT_ROOT
+
+TEMPLATE_PATH = PROJECT_ROOT / "report" / "양식" / "보고서양식_v3.xlsx"
+EXTRA_ROWS = 2  # 손으로 더 적을 수 있게 남기는 빈 줄 (수식은 들어 있음)
+MAX_ROWS = 50   # 양식의 목록·수식 범위(60행) 안에 들어가게
+
+
+# ---------------- 표 줄 늘리기·줄이기 ----------------
+
+def _capture_rows(ws, start: int, end: int) -> dict:
+    """start~end 줄의 글자·모양·높이·병합·메모를 기억한다."""
+    cells = {}
+    for r in range(start, end + 1):
+        for c in range(1, ws.max_column + 1):
+            cell = ws.cell(r, c)
+            cells[(r - start, c)] = (cell.value, copy(cell._style), cell.comment)
+    heights = {r - start: ws.row_dimensions[r].height for r in range(start, end + 1)}
+    merges = [
+        (m.min_row - start, m.min_col, m.max_row - start, m.max_col)
+        for m in ws.merged_cells.ranges
+        if m.min_row >= start and m.max_row <= end
+    ]
+    return {"cells": cells, "heights": heights, "merges": merges, "size": end - start + 1}
+
+
+def _clear_from(ws, start: int) -> None:
+    """start 줄부터 끝까지 지운다 (병합도 푼다)."""
+    for m in list(ws.merged_cells.ranges):
+        if m.max_row >= start:
+            ws.unmerge_cells(str(m))
+    if ws.max_row >= start:
+        ws.delete_rows(start, ws.max_row - start + 1)
+
+
+def _paste_rows(ws, block: dict, at: int) -> None:
+    """기억해 둔 줄들을 at 줄부터 다시 붙인다."""
+    for (dr, c), (value, style, comment) in block["cells"].items():
+        cell = ws.cell(at + dr, c)
+        cell.value = value
+        cell._style = copy(style)
+        if comment:
+            cell.comment = Comment(comment.text, comment.author)
+    for dr, h in block["heights"].items():
+        ws.row_dimensions[at + dr].height = h
+    for r1, c1, r2, c2 in block["merges"]:
+        ws.merge_cells(start_row=at + r1, start_column=c1, end_row=at + r2, end_column=c2)
+
+
+def _fill_table(ws, first_row: int, last_example_row: int, rows: list[list]) -> int:
+    """예시 줄(first_row~last_example_row)을 우리 줄로 바꾸고, 아래 안내 부분을 그만큼 옮긴다.
+    rows: 줄마다 칸 값 목록 (A칸부터). 값이 callable이면 줄 번호를 받아 수식을 만든다.
+    돌려주는 값: 마지막 데이터 줄 번호"""
+    row_style = _capture_rows(ws, first_row, first_row)  # 첫 예시 줄 모양을 모든 줄에 쓴다
+    footer = _capture_rows(ws, last_example_row + 1, ws.max_row)
+    _clear_from(ws, first_row)
+
+    for i, values in enumerate(rows):
+        r = first_row + i
+        _paste_rows(ws, {**row_style, "cells": {k: (None, s, None) for k, (v, s, cm) in row_style["cells"].items()}, "merges": []}, r)
+        for c, value in enumerate(values, start=1):
+            ws.cell(r, c).value = value(r) if callable(value) else value
+    last = first_row + len(rows) - 1
+    _paste_rows(ws, footer, last + 1)
+    return last
+
+
+# ---------------- 시트별 채우기 ----------------
+
+def _basic_info(ws, site: dict | None, rows: list[dict], today: date, interviews: list | None = None) -> None:
+    site = site or {}
+    tasks = list(dict.fromkeys([r["작업"] for r in rows if r.get("작업")]))  # 순서 지키고 중복 빼기
+    ws["B4"] = ""  # 사업장명: 앱이 받지 않음 (출력 후 손으로)
+    ws["D4"] = site.get("업종", "")
+    ws["B5"] = site.get("근로자수", "")
+    ws["D5"] = ""  # 평가 구분: 최초/정기/수시/상시 중 사용자가 고름
+    ws["B6"] = today
+    # 평가 대상 작업 = 1단계 주요 작업 + 5단계 작업 이름 (같은 이름은 한 번, #59)
+    all_tasks = list(dict.fromkeys([t for t in [*site.get("주요작업", []), *tasks] if t]))
+    ws["B7"] = ", ".join(all_tasks)
+    # 그 밖의 참여 방법: 1단계 근로자 청취가 있으면 건수 (#53)
+    ws["B9"] = f"면담 {len(interviews)}건 ('근로자 청취' 시트)" if interviews else ""
+    ws["B10"] = ""
+    ws["B11"] = ""  # 결과 공유 방법은 사용자가 고름
+
+
+def _risk_table(ws, rows: list[dict], cached: dict) -> None:
+    # 양식 설명에서 "예시" 문장만 뺀다 (실제 결과이므로)
+    if isinstance(ws["A2"].value, str):
+        ws["A2"] = ws["A2"].value.replace(" 아래는 이해를 돕기 위한 예시입니다.", "")
+    lines = []
+    for r in rows:
+        lines.append([
+            r["번호"], r["작업"], r["찾은 경로"], r["재해유형"], r["내용"], r["근거"], r["현재 안전조치"],
+            r["안전조치 상태"], r["다치면"],
+            lambda n: f'=IFERROR(INDEX(판정기준!$B$5:$D$7,MATCH(H{n},판정기준!$A$5:$A$7,0),MATCH(I{n},판정기준!$B$4:$D$4,0)),"")',
+            r["판단 이유"],
+            lambda n: f'=IF(J{n}="","",IF(J{n}="하","허용 가능","허용 불가"))',
+            r["AI 원안 위험성"],
+            lambda n: f'=IF(OR(J{n}="",M{n}=""),"",IF(J{n}=M{n},"","수정함"))',
+        ])
+    for _ in range(EXTRA_ROWS):  # 손으로 더 적는 줄: 목록에서 고르면 계산되게 수식만
+        lines.append([None] * 9 + [lines[0][9] if lines else None, None, lines[0][11] if lines else None, None,
+                                   lines[0][13] if lines else None])
+    comment = ws["M5"].comment
+    _fill_table(ws, 5, 7, lines)
+    # 엑셀 "제한된 보기"에서도 보이게, 수식 결과를 미리 계산해 둔다 (편집 사용을 누르면 엑셀이 다시 계산)
+    for i, r in enumerate(rows):
+        n = 5 + i
+        cached[f"J{n}"] = r["판정"]
+        cached[f"L{n}"] = J.allowance_for(r["판정"])
+        cached[f"N{n}"] = "" if r["판정"] == r["AI 원안 위험성"] else "수정함"
+    for k in range(EXTRA_ROWS):
+        n = 5 + len(rows) + k
+        cached.update({f"J{n}": "", f"L{n}": "", f"N{n}": ""})
+    if comment:
+        ws["M5"].comment = Comment(comment.text, comment.author)
+
+
+def _action_plan(ws, rows: list[dict], today: date, cached: dict) -> None:
+    targets = [r for r in rows if r["판정"] in ("상", "중")]  # 허용 불가만
+    b = lambda n: f'=IFERROR(INDEX(위험성평가표!$E$5:$E$60,MATCH(A{n},위험성평가표!$A$5:$A$60,0)),"")'
+    c = lambda n: f'=IFERROR(INDEX(위험성평가표!$J$5:$J$60,MATCH(A{n},위험성평가표!$A$5:$A$60,0)),"")'
+    h = lambda n: (f'=IFERROR(INDEX(판정기준!$B$5:$D$7,MATCH(G{n},판정기준!$A$5:$A$7,0),'
+                   f'MATCH(INDEX(위험성평가표!$I$5:$I$60,MATCH(A{n},위험성평가표!$A$5:$A$60,0)),판정기준!$B$4:$D$4,0)),"")')
+    i = lambda n: f'=IF(C{n}="상",기본정보!$B$6,IF(C{n}="중",기본정보!$B$6+7,""))'
+    lines = [[r["번호"], b, c, r["개선가이드"], r["대책 유형"], r["잠정 조치"], r["개선 후 안전조치 상태"], h, i]
+             for r in targets]
+    for _ in range(EXTRA_ROWS):
+        lines.append([None, b, c, None, None, None, None, h, i])
+    _fill_table(ws, 5, 6, lines)
+    for i, r in enumerate(targets):  # 미리 계산한 값 (제한된 보기용)
+        n = 5 + i
+        cached[f"B{n}"] = r["내용"]
+        cached[f"C{n}"] = r["판정"]
+        cached[f"H{n}"] = J.judge(r["개선 후 안전조치 상태"], r["다치면"])
+        due = today if r["판정"] == "상" else date.fromordinal(today.toordinal() + 7)
+        cached[f"I{n}"] = (due - date(1899, 12, 30)).days  # 엑셀 날짜 숫자
+    for k in range(EXTRA_ROWS):
+        n = 5 + len(targets) + k
+        cached.update({f"B{n}": "", f"C{n}": "", f"H{n}": "", f"I{n}": ""})
+
+
+def _interview(ws, interviews: list | None, rows: list[dict]) -> None:
+    """근로자 청취: 1단계 청취 칸 내용 (#53). 없으면 예시 줄만 비운 빈 표 3줄.
+    '평가표 반영 번호'는 5단계에서 이 기록과 연결된 위험요인 번호 (없으면 빈칸 → 손으로)."""
+    if not interviews:
+        _fill_table(ws, 5, 5, [[None] * 8 for _ in range(3)])
+        return
+    lines = []
+    for r in interviews:
+        try:
+            day = date.fromisoformat(r.get("면담일") or "")
+        except ValueError:
+            day = None
+        lines.append([
+            r.get("기록번호", ""), r.get("직군", ""), day, r.get("경험담", ""),
+            r.get("근로자 의견", ""), r.get("평가자 의견", ""), r.get("아차사고", ""),
+            IV.linked_numbers(rows, r.get("기록번호", "")) or None,
+        ])
+    _fill_table(ws, 5, 5, lines)
+
+
+def _criteria(ws) -> None:
+    """판정기준 3×3 표를 앱의 표(ai/judgment.py)와 똑같이 쓴다 (#51로 한 칸이 바뀌어도 맞게)."""
+    for i, state in enumerate(J.SAFETY_STATES):
+        ws.cell(5 + i, 1).value = state
+        for k, sev in enumerate(J.SEVERITIES):
+            ws.cell(4, 2 + k).value = sev
+            ws.cell(5 + i, 2 + k).value = J.MATRIX[state][sev]
+
+
+def _color_levels(ws, ranges: list[str]) -> None:
+    """위험성 칸에 색: 상 빨강, 중 주황, 하 초록 (화면과 같은 색, #22).
+    엑셀 '조건부 서식'이라 엑셀에서 값을 바꿔도 색이 따라 바뀐다."""
+    for level in J.LEVELS:
+        color = J.COLORS[level].lstrip("#").upper()
+        rule = CellIsRule(
+            operator="equal",
+            formula=[f'"{level}"'],
+            fill=PatternFill(start_color=color, end_color=color, fill_type="solid"),
+            font=Font(color="FFFFFF", bold=True),
+        )
+        for cell_range in ranges:
+            ws.conditional_formatting.add(cell_range, rule)
+
+
+_FORMULA_CELL = re.compile(r'<c r="([A-Z]+[0-9]+)"([^>]*)><f>(.*?)</f>(?:<v>.*?</v>|<v\s*/>)?</c>', re.S)
+
+
+def _add_cached_values(sheet_xml: str, values: dict) -> str:
+    """수식 칸에 계산된 값을 같이 적는다. 엑셀 '제한된 보기'·휴대폰 미리보기에서도 결과가 보이게."""
+    def put(m):
+        ref, attrs, formula = m.group(1), m.group(2), m.group(3)
+        if ref not in values:
+            return m.group(0)
+        value = values[ref]
+        attrs = re.sub(r'\s+t="[^"]*"', "", attrs)
+        if isinstance(value, (int, float)):
+            return f'<c r="{ref}"{attrs}><f>{formula}</f><v>{value}</v></c>'
+        return f'<c r="{ref}"{attrs} t="str"><f>{formula}</f><v>{escape(str(value))}</v></c>'
+    return _FORMULA_CELL.sub(put, sheet_xml)
+
+
+def _place_note(vml: str) -> str:
+    """메모 상자를 그 칸 바로 오른쪽 위에 뜨게 한다 (원래는 시트 맨 왼쪽에 떠서 긴 선이 생겼음)."""
+    # 엑셀은 Anchor(상자 위치)를 정해진 순서(SizeWithCells 바로 뒤)에 있을 때만 읽는다
+    def anchor(m):
+        block = re.sub(r"<ns2:Anchor>.*?</ns2:Anchor>", "", m.group(0))
+        pos = re.search(r"<ns2:Row>(\d+)</ns2:Row><ns2:Column>(\d+)</ns2:Column>", block)
+        if not pos:
+            return m.group(0)
+        row, col = int(pos.group(1)), int(pos.group(2))
+        top = max(row - 1, 0)
+        a = f"<ns2:Anchor>{col + 1}, 15, {top}, 2, {col + 3}, 15, {top + 4}, 4</ns2:Anchor>"
+        return re.sub(r"(<ns2:SizeWithCells\s*/>)", r"\1" + a, block, count=1)
+    return re.sub(r"<ns2:ClientData[^>]*>.*?</ns2:ClientData>", anchor, vml, flags=re.S)
+
+
+def _finish_file(data: bytes, sheet_names: list[str], cached: dict) -> bytes:
+    """저장한 엑셀 파일 안을 조금 손본다: 수식 결과 미리 넣기, 메모 위치."""
+    src = zipfile.ZipFile(BytesIO(data))
+    out = BytesIO()
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as dst:
+        for item in src.infolist():
+            content = src.read(item.filename)
+            m = re.fullmatch(r"xl/worksheets/sheet(\d+)\.xml", item.filename)
+            if m:
+                name = sheet_names[int(m.group(1)) - 1]
+                if cached.get(name):
+                    content = _add_cached_values(content.decode("utf-8"), cached[name]).encode("utf-8")
+            elif item.filename.startswith("xl/drawings/") and item.filename.endswith(".vml"):
+                content = _place_note(content.decode("utf-8")).encode("utf-8")
+            dst.writestr(item, content)
+    return out.getvalue()
+
+
+def build_report(result: dict, site: dict | None = None, today: date | None = None,
+                 template: Path = TEMPLATE_PATH, interviews: list | None = None) -> bytes:
+    """5단계 결과(st.session_state["위험평가"])로 엑셀 보고서 파일 내용(bytes)을 만든다."""
+    rows = list(result.get("위험요인", []))[:MAX_ROWS]
+    if not rows:
+        raise ValueError("위험요인이 없어서 보고서를 만들 수 없어요.")
+    today = today or date.today()
+    wb = load_workbook(template)
+    cached = {"위험성평가표": {}, "감소대책 실행계획": {}, "기본정보": {"D12": ""}}
+    _basic_info(wb["기본정보"], site, rows, today, interviews)
+    _interview(wb["근로자 청취"], interviews, rows)
+    _risk_table(wb["위험성평가표"], rows, cached["위험성평가표"])
+    _action_plan(wb["감소대책 실행계획"], rows, today, cached["감소대책 실행계획"])
+    _criteria(wb["판정기준"])
+    _color_levels(wb["위험성평가표"], ["J5:J60", "M5:M60"])
+    _color_levels(wb["감소대책 실행계획"], ["C5:C60", "H5:H60"])
+    _color_levels(wb["판정기준"], ["B5:D7"])
+    wb.calculation.fullCalcOnLoad = True  # 엑셀이 열 때 수식을 다시 계산
+    out = BytesIO()
+    wb.save(out)
+    return _finish_file(out.getvalue(), wb.sheetnames, cached)

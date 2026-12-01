@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>판정 목록</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=air,content_cut,destruction,electric_bolt,falling,local_fire_department,package_2,precision_manufacturing,science,warning,water_drop&amp;display=block" rel="stylesheet">
+<style>
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+a{color:#191F28}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 1040px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #191F28; letter-spacing: -0.01em">
+
+  <header style="display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; padding: 4px">
+    <a href="V2Check.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #191F28">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <div style="text-align: center; font-size: 16px; font-weight: 700">판정</div>
+    <div style="text-align: center; font-size: 14px; color: #6B7684">3/4</div>
+  </header>
+  <div role="progressbar" aria-label="평가 단계" aria-valuemin="1" aria-valuemax="4" aria-valuenow="3" style="height: 3px; background: #F2F4F6; display: flex"><span style="width: 75%; background: #2B63D9"></span></div>
+
+  <main style="flex: 1; display: flex; flex-direction: column">
+    <section style="padding: 24px 20px 20px">
+      <h1 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 700; letter-spacing: -0.02em; white-space: pre-line">위험요인 7개 중 3개는
+바로 고쳐야 해요</h1>
+      <div role="img" aria-label="높음 3개, 중간 2개, 낮음 2개" style="display: flex; gap: 2px; height: 8px; margin-top: 18px; border-radius: 4px; overflow: hidden">
+        <span style="flex: 3; background: #D92D20"></span>
+        <span style="flex: 2; background: #F79009"></span>
+        <span style="flex: 2; background: #D1D6DB"></span>
+      </div>
+      <div style="display: flex; gap: 16px; margin-top: 10px; font-size: 14px; color: #4E5968">
+        <span>높음 <b style="color: #191F28">3</b></span>
+        <span>중간 <b style="color: #191F28">2</b></span>
+        <span>낮음 <b style="color: #191F28">2</b></span>
+      </div>
+    </section>
+
+    <div style="margin: 0 20px 8px; padding: 16px; border-radius: 12px; background: #FFF6E5; display: flex; align-items: center; gap: 12px">
+      <span style="flex: 1; min-width: 0">
+        <span style="display: block; font-size: 15px; font-weight: 700; color: #7A3E00">현장에서 한 번 더 봐 주세요</span>
+        <span style="display: block; font-size: 14px; color: #7A3E00; margin-top: 2px; line-height: 1.45">인양물 아래 출입금지 구역을 ‘모르겠어요’로 답했어요</span>
+      </span>
+      <a href="V2Check.dc.html" style="flex: none; height: 36px; padding: 0 12px; border-radius: 8px; background: #FFFFFF; color: #7A3E00; display: flex; align-items: center; font-size: 14px; font-weight: 700; text-decoration: none">답하기</a>
+    </div>
+
+    <section aria-label="높음">
+      <h2 style="margin: 0; display: flex; align-items: center; gap: 6px; padding: 16px 20px 4px; font-size: 14px; font-weight: 700; color: #D92D20"><span style="width: 6px; height: 6px; border-radius: 50%; background: #D92D20"></span>높음 3</h2>
+      <a href="V2Detail.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 20px; text-decoration: none; color: #191F28">
+        <span style="flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size: 22px; color: #4E5968">falling</span><span style="font-size: 11px; color: #6B7684; white-space: nowrap">떨어짐</span></span>
+        <span style="flex: 1; min-width: 0">
+          <span style="display: block; font-size: 16px; font-weight: 500">작업발판 끝 안전난간 없음</span>
+          <span style="display: block; font-size: 13px; color: #6B7684; margin-top: 2px">현장소장 · 12월 2일까지</span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      <a href="V2Detail.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 20px; text-decoration: none; color: #191F28">
+        <span style="flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size: 22px; color: #4E5968">falling</span><span style="font-size: 11px; color: #6B7684; white-space: nowrap">떨어짐</span></span>
+        <span style="flex: 1; min-width: 0">
+          <span style="display: block; font-size: 16px; font-weight: 500">안전대를 걸 곳이 없음</span>
+          <span style="display: block; font-size: 13px; color: #6B7684; margin-top: 2px">작업반장 · 12월 2일까지</span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      <a href="V2Detail.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 20px; text-decoration: none; color: #191F28">
+        <span style="flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size: 22px; color: #4E5968">package_2</span><span style="font-size: 11px; color: #6B7684; white-space: nowrap">맞음</span></span>
+        <span style="flex: 1; min-width: 0">
+          <span style="display: block; font-size: 16px; font-weight: 500">인양물 아래로 사람이 지나감</span>
+          <span style="display: block; font-size: 13px; color: #B54708; margin-top: 2px">확인 필요 · 답하면 판정이 바뀔 수 있어요</span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    </section>
+
+    <section aria-label="중간">
+      <h2 style="margin: 0; display: flex; align-items: center; gap: 6px; padding: 16px 20px 4px; font-size: 14px; font-weight: 700; color: #B54708"><span style="width: 6px; height: 6px; border-radius: 50%; background: #B54708"></span>중간 2</h2>
+      <a href="V2Detail.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 20px; text-decoration: none; color: #191F28">
+        <span style="flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size: 22px; color: #4E5968">science</span><span style="font-size: 11px; color: #6B7684; white-space: nowrap">화학물질</span></span>
+        <span style="flex: 1; min-width: 0">
+          <span style="display: block; font-size: 16px; font-weight: 500">도료 유기용제 증기 흡입</span>
+          <span style="display: block; font-size: 13px; color: #D92D20; margin-top: 2px">담당과 기한을 정해 주세요</span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      <a href="V2Detail.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 20px; text-decoration: none; color: #191F28">
+        <span style="flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size: 22px; color: #4E5968">local_fire_department</span><span style="font-size: 11px; color: #6B7684; white-space: nowrap">화재</span></span>
+        <span style="flex: 1; min-width: 0">
+          <span style="display: block; font-size: 16px; font-weight: 500">인화성 도료 근처 불꽃·흡연</span>
+          <span style="display: block; font-size: 13px; color: #6B7684; margin-top: 2px">안전담당 · 12월 8일까지</span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    </section>
+
+    <section aria-label="낮음">
+      <h2 style="margin: 0; display: flex; align-items: center; gap: 6px; padding: 16px 20px 4px; font-size: 14px; font-weight: 700; color: #4E5968"><span style="width: 6px; height: 6px; border-radius: 50%; background: #8B95A1"></span>낮음 2</h2>
+      <a href="V2Detail.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 20px; text-decoration: none; color: #191F28">
+        <span style="flex: 1; min-width: 0; font-size: 15px; color: #4E5968">비계 벽이음·받침, 줄걸이·훅 상태</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B8C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    </section>
+  </main>
+
+  <div style="padding: 12px 20px 24px">
+    <a href="V2Report.dc.html" style="height: 56px; border-radius: 14px; background: #2B63D9; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; text-decoration: none">보고서 확인하기</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

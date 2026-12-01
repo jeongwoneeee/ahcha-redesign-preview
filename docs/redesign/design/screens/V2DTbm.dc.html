@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>데스크톱 TBM 일지</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=air,content_cut,destruction,electric_bolt,falling,local_fire_department,package_2,precision_manufacturing,science,warning,water_drop&amp;display=block" rel="stylesheet">
+<style>
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+a{color:#2B63D9}a:hover{color:#1E4DB0}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F7F8FA; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #191F28; letter-spacing: -0.01em">
+
+  <aside style="flex: 1 1 220px; max-width: 248px; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E5E8EB; padding: 20px 12px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; align-items: center; gap: 8px; padding: 0 8px">
+      <span style="width: 22px; height: 22px; border-radius: 6px; background: #2B63D9; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <span style="font-size: 15px; font-weight: 700">위험성평가 도우미</span>
+    </div>
+    <button type="button" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px; border: 1px solid #E5E8EB; border-radius: 10px; background: #FFFFFF; font: inherit; color: #191F28; text-align: left; cursor: pointer">
+      <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 700">3층 외벽 도장 현장</span><span style="display: block; font-size: 12px; color: #6B7684; margin-top: 1px">OO건설 · 건설업 10명</span></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>
+    </button>
+    <nav aria-label="주 메뉴" style="display: flex; flex-direction: column; gap: 2px">
+      <a href="V2Desktop.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: 8px; color: #4E5968; font-size: 14px; font-weight: 500; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>홈</a>
+      <a href="V2DWork.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: 8px; color: #4E5968; font-size: 14px; font-weight: 500; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg>평가</a>
+      <a href="V2DActions.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: 8px; color: #4E5968; font-size: 14px; font-weight: 500; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span style="flex: 1">조치</span><span style="font-size: 12px; color: #6B7684">4</span></a>
+      <a href="V2DTbm.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: 8px; background: #F2F4F6; color: #191F28; font-size: 14px; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.5 4.5 4"/></svg>TBM 일지</a>
+      <a href="V2DWorker.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: 8px; color: #4E5968; font-size: 14px; font-weight: 500; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span style="flex: 1">근로자 제보</span><span style="min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #2B63D9; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span></a>
+      <a href="V2DRecords.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: 8px; color: #4E5968; font-size: 14px; font-weight: 500; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg>보고서·기록</a>
+    </nav>
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: 2px; border-top: 1px solid #E5E8EB; padding-top: 12px">
+      <a href="V2Desktop.dc.html" style="display: flex; align-items: center; min-height: 36px; padding: 0 10px; color: #6B7684; font-size: 13px; text-decoration: none">사업장 설정</a>
+      <a href="V2Desktop.dc.html" style="display: flex; align-items: center; min-height: 36px; padding: 0 10px; color: #6B7684; font-size: 13px; text-decoration: none">사용 방법</a>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+      <nav aria-label="지난 일지" style="flex: 1 1 220px; max-width: 260px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0 0 12px; font-size: 28px; line-height: 1.3; font-weight: 700; letter-spacing: -0.02em">TBM 일지</h1>
+        <a href="V2DTbm.dc.html" aria-current="page" style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E5E8EB; color: #191F28; text-decoration: none">
+          <span style="font-size: 15px; font-weight: 700">12월 1일 화요일</span>
+          <span style="font-size: 13px; color: #2B63D9; font-weight: 500">쓰는 중</span>
+        </a>
+        <a href="V2DTbm.dc.html" style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 10px; color: #191F28; text-decoration: none">
+          <span style="font-size: 15px">11월 30일 월요일</span>
+          <span style="font-size: 13px; color: #6B7684">참석 9 / 10 · 위험 3가지</span>
+        </a>
+        <a href="V2DTbm.dc.html" style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 10px; color: #191F28; text-decoration: none">
+          <span style="font-size: 15px">11월 28일 토요일</span>
+          <span style="font-size: 13px; color: #6B7684">참석 8 / 10 · 위험 2가지</span>
+        </a>
+        <a href="V2DTbm.dc.html" style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 10px; color: #191F28; text-decoration: none">
+          <span style="font-size: 15px">11월 27일 금요일</span>
+          <span style="font-size: 13px; color: #6B7684">참석 10 / 10 · 위험 3가지</span>
+        </a>
+        <a href="V2DTbm.dc.html" style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 10px; color: #191F28; text-decoration: none">
+          <span style="font-size: 15px">11월 26일 목요일</span>
+          <span style="font-size: 13px; color: #6B7684">참석 9 / 10 · 위험 2가지</span>
+        </a>
+      </nav>
+
+      <section aria-label="오늘 일지" style="flex: 3 1 600px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E8EB; border-radius: 14px; padding: 24px 28px; display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px">
+          <div>
+            <div style="font-size: 13px; color: #6B7684">작업 전 안전점검회의</div>
+            <h2 style="margin: 4px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">12월 1일 화요일</h2>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #D1D6DB; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; color: #191F28; cursor: pointer">인쇄</button>
+            <button type="button" style="height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: #2B63D9; font: inherit; font-size: 14px; font-weight: 700; color: #FFFFFF; cursor: pointer">저장하고 단톡방에 공유</button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 28px">
+          <div style="flex: 3 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+            <fieldset style="margin: 0; padding: 0; border: 0">
+              <legend style="padding: 0; margin-bottom: 8px; font-size: 14px; color: #6B7684">오늘 하는 작업</legend>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                <sc-for list="{{tasks}}" as="t" hint-placeholder-count="3">
+                  <button type="button" role="checkbox" aria-checked="{{t.checked}}" onClick="{{t.toggle}}" style="{{t.style}}">
+                    <span style="{{t.box}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                    {{t.label}}
+                  </button>
+                </sc-for>
+              </div>
+            </fieldset>
+
+            <div>
+              <div style="display: flex; align-items: baseline; justify-content: space-between">
+                <h3 style="margin: 0; font-size: 17px; font-weight: 700">이야기할 위험 {{count}}가지</h3>
+              </div>
+              <ol style="list-style: none; margin: 8px 0 0; padding: 0">
+                <sc-for list="{{risks}}" as="r" hint-placeholder-count="3">
+                  <li style="display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #F2F4F6">
+                    <span style="flex: none; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size: 22px; color: #4E5968">{{r.d}}</span><span style="font-size: 11px; color: #6B7684; white-space: nowrap">{{r.short}}</span></span>
+                    <span style="flex: 1; min-width: 0">
+                      <span style="display: block; font-size: 15px; font-weight: 500; line-height: 1.45">{{r.risk}}</span>
+                      <span style="display: block; font-size: 14px; line-height: 1.5; color: #4E5968; margin-top: 2px">{{r.fix}}</span>
+                    </span>
+                  </li>
+                </sc-for>
+              </ol>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <label for="dnote" style="font-size: 14px; color: #6B7684">오늘 특이사항</label>
+              <input id="dnote" type="text" placeholder="예: 오후 바람이 세면 인양 중지" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D1D6DB; border-radius: 10px; font: inherit; font-size: 15px; color: #191F28">
+            </div>
+          </div>
+
+          <div style="flex: 2 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 12px; background: #F7F8FA">
+            <div style="font-size: 14px; color: #6B7684">참석 확인</div>
+            <div style="display: flex; align-items: center; gap: 16px">
+              <svg style="flex: none; background: #FFFFFF; border-radius: 8px" width="112" height="112" viewBox="0 0 29 29" role="img" aria-label="참석 확인용 QR 예시">
+                <rect x="0" y="0" width="29" height="29" fill="#FFFFFF"/>
+                <g fill="#191F28">
+                  <path d="M3 3h7v7H3zM4 4v5h5V4zM5 5h3v3H5z" fill-rule="evenodd"/>
+                  <path d="M19 3h7v7h-7zM20 4v5h5V4zM21 5h3v3h-3z" fill-rule="evenodd"/>
+                  <path d="M3 19h7v7H3zM4 20v5h5v-5zM5 21h3v3H5z" fill-rule="evenodd"/>
+                  <rect x="12" y="3" width="2" height="2"/><rect x="15" y="4" width="2" height="3"/><rect x="12" y="7" width="3" height="2"/>
+                  <rect x="12" y="11" width="2" height="2"/><rect x="15" y="11" width="3" height="2"/><rect x="19" y="12" width="2" height="2"/><rect x="23" y="11" width="3" height="2"/>
+                  <rect x="3" y="12" width="3" height="2"/><rect x="7" y="13" width="2" height="2"/><rect x="10" y="14" width="2" height="3"/>
+                  <rect x="13" y="15" width="2" height="2"/><rect x="16" y="15" width="2" height="3"/><rect x="20" y="16" width="3" height="2"/><rect x="24" y="15" width="2" height="2"/>
+                  <rect x="12" y="19" width="3" height="2"/><rect x="16" y="20" width="2" height="2"/><rect x="19" y="19" width="2" height="3"/><rect x="22" y="20" width="4" height="2"/>
+                  <rect x="12" y="23" width="2" height="3"/><rect x="15" y="23" width="3" height="2"/><rect x="19" y="24" width="2" height="2"/><rect x="23" y="23" width="3" height="3"/>
+                </g>
+              </svg>
+              <div>
+                <div style="font-size: 30px; font-weight: 700; line-height: 1.1">7 <span style="font-size: 16px; font-weight: 500; color: #6B7684">/ 10명</span></div>
+              </div>
+            </div>
+            <dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; font-size: 13px; padding-top: 12px; border-top: 1px solid #E5E8EB">
+              <dt style="color: #6B7684">보이는 언어</dt><dd style="margin: 0; text-align: right">한국어, 베트남어, 네팔어</dd>
+              
+            </dl>
+            <a href="V2WorkerView.dc.html" style="display: flex; align-items: center; justify-content: center; height: 40px; border: 1px solid #D1D6DB; border-radius: 10px; background: #FFFFFF; font-size: 14px; color: #191F28; text-decoration: none">근로자 화면 보기</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { picked: ['비계 작업', '자재 인양'] };
+  }
+  renderVals() {
+    const I = {
+      fall: 'falling',
+      struck: 'package_2',
+      chem: 'science'
+    };
+    const all = {
+      '비계 작업': [
+        { d: I.fall, short: '떨어짐', risk: '작업발판 끝에 난간 없는 곳이 있어요', fix: '동쪽 끝 2m는 난간 달기 전까지 들어가지 않기' },
+        { d: I.fall, short: '떨어짐', risk: '안전대를 안 걸고 옮겨 다녀요', fix: '이동할 때도 구명줄에 걸기, 반장이 시작 전 확인' }
+      ],
+      '외벽 도장': [
+        { d: I.chem, short: '화학물질', risk: '도료 냄새를 오래 맡아요', fix: '방독마스크 쓰기, 막힌 쪽은 환기 먼저' }
+      ],
+      '자재 인양': [
+        { d: I.struck, short: '맞음', risk: '인양물 아래로 사람이 지나가요', fix: '인양 반경에 줄 치기, 유도자 1명 두기' }
+      ]
+    };
+    const order = ['비계 작업', '외벽 도장', '자재 인양'];
+    const picked = this.state.picked;
+    let risks = [];
+    order.forEach((k) => { if (picked.indexOf(k) !== -1) risks = risks.concat(all[k]); });
+    const tasks = order.map((label) => {
+      const on = picked.indexOf(label) !== -1;
+      return {
+        label,
+        checked: on ? 'true' : 'false',
+        style: 'display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 10px; font: inherit; font-size: 14px; color: #191F28; cursor: pointer; ' + (on ? 'background: #F5F8FE; border: 1.5px solid #2B63D9; font-weight: 700' : 'background: #FFFFFF; border: 1px solid #D1D6DB; font-weight: 500'),
+        box: 'flex: none; width: 18px; height: 18px; box-sizing: border-box; border-radius: 4px; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: #2B63D9' : 'background: #FFFFFF; border: 1.5px solid #B0B8C1'),
+        toggle: () => this.setState({ picked: on ? picked.filter((p) => p !== label) : picked.concat([label]) })
+      };
+    });
+    return { tasks, risks, count: risks.length };
+  }
+}
+</script>
+</body>
+</html>
